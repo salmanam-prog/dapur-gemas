@@ -1,0 +1,68 @@
+---
+interface Props {
+  variant?: 'article' | 'homepage';
+}
+
+const { variant = 'article' } = Astro.props;
+---
+
+{
+  variant === 'homepage' ? (
+    <section class="rounded-3xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-8 sm:p-10 lg:p-12">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-accent-aa)]">
+            Pendamping Menu Harian
+          </p>
+          <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-4xl">
+            Praktis Menyiapkan Menu Si Kecil.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+            Fondasi utama MPASI tetap berasal dari bahan pangan segar dan menu rumahan bergizi seimbang. Sebagai salah satu alternatif praktis saat waktu menyiapkan makan terbatas atau saat bepergian, Dapur Gemas menghadirkan pilihan abon bayi dan kremesan bayi untuk melengkapi sajian harian keluarga.
+          </p>
+          <div class="mt-6">
+            <a
+              href="/produk"
+              class="inline-flex items-center justify-center rounded-full bg-[var(--dg-primary-aa)] px-6 py-3 text-sm font-semibold text-[var(--dg-primary-contrast)] transition-opacity hover:opacity-90"
+            >
+              Kenali Produk Kami
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-subtle)] p-2">
+            <img
+              src="/images/placeholder-cover.svg"
+              alt="Placeholder ilustrasi produk abon bayi dan kremesan bayi Dapur Gemas"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full rounded-xl object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <aside class="mt-10 rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-6 sm:p-7">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <div class="max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--dg-accent-aa)]">
+            Alternatif Praktis Dapur Gemas
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-[var(--dg-text-secondary)] sm:text-base">
+            Sedang mencari alternatif lauk praktis untuk melengkapi menu si kecil? Kenali pilihan abon dan kremesan bayi dari Dapur Gemas.
+          </p>
+        </div>
+        <a
+          href="/produk"
+          class="inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--dg-primary-aa)] px-5 py-2.5 text-sm font-semibold text-[var(--dg-primary-aa)] transition-colors hover:bg-[var(--dg-primary-aa)] hover:text-[var(--dg-primary-contrast)]"
+        >
+          Kenali Produk Dapur Gemas
+        </a>
+      </div>
+    </aside>
+  )
+}

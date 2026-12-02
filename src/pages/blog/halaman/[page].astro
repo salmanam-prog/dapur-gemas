@@ -1,0 +1,91 @@
+---
+import BlogCard from '../../../components/BlogCard.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../../../components/Breadcrumbs.astro';
+import CategoryTabs from '../../../components/CategoryTabs.astro';
+import Pagination from '../../../components/Pagination.astro';
+import SearchBar from '../../../components/SearchBar.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getAllPublishedArticles, paginateItems } from '../../../lib/notion';
+import { SITE_CONFIG } from '../../../lib/site-config';
+
+export async function getStaticPaths() {
+  const allPublished = await getAllPublishedArticles();
+  const totalPages = Math.max(
+    1,
+    Math.ceil(allPublished.length / SITE_CONFIG.blog.pageSize),
+  );
+
+  const paths = [];
+  for (let page = 2; page <= totalPages; page += 1) {
+    paths.push({
+      params: { page: String(page) },
+      props: { pageNumber: page },
+    });
+  }
+  return paths;
+}
+
+interface Props {
+  pageNumber: number;
+}
+
+const { pageNumber } = Astro.props;
+const allPublished = await getAllPublishedArticles();
+const pagination = paginateItems(allPublished, pageNumber);
+
+const prevUrl =
+  pagination.currentPage === 2
+    ? '/blog/'
+    : `/blog/halaman/${pagination.currentPage - 1}/`;
+const nextUrl = pagination.hasNextPage
+  ? `/blog/halaman/${pagination.currentPage + 1}/`
+  : undefined;
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Artikel', href: '/blog/' },
+  { label: `Halaman ${pagination.currentPage}` },
+];
+---
+
+<Layout
+  title={`Artikel Edukasi — Halaman ${pagination.currentPage} | Dapur Gemas`}
+  description={`Daftar artikel edukasi MPASI, nutrisi bayi, resep, dan parenting halaman ${pagination.currentPage} di Dapur Gemas.`}
+  canonical={`/blog/halaman/${pagination.currentPage}/`}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        Pustaka Edukasi &bull; Halaman {pagination.currentPage} dari {pagination.totalPages}
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-5xl">
+        Artikel MPASI &amp; Parenting
+      </h1>
+    </header>
+
+    <div class="mt-8 space-y-5">
+      <CategoryTabs activeCategorySlug={null} />
+      <SearchBar initialCategory="all" />
+    </div>
+
+    <section data-static-article-list aria-labelledby="blog-page-list-heading" class="mt-10">
+      <h2 id="blog-page-list-heading" class="sr-only">Daftar Artikel Halaman {pagination.currentPage}</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {pagination.items.map((article) => (
+          <BlogCard article={article} featuredVariant={article.featured} />
+        ))}
+      </div>
+
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        basePath="/blog"
+      />
+    </section>
+  </div>
+</Layout>

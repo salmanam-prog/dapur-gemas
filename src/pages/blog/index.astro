@@ -1,0 +1,71 @@
+---
+import BlogCard from '../../components/BlogCard.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../../components/Breadcrumbs.astro';
+import CategoryTabs from '../../components/CategoryTabs.astro';
+import Pagination from '../../components/Pagination.astro';
+import SearchBar from '../../components/SearchBar.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getAllPublishedArticles, paginateItems } from '../../lib/notion';
+
+const allPublished = await getAllPublishedArticles();
+const pagination = paginateItems(allPublished, 1);
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Artikel' },
+];
+---
+
+<Layout
+  title="Artikel Edukasi MPASI & Parenting | Dapur Gemas"
+  description="Kumpulan artikel edukasi MPASI, nutrisi bayi 6–24 bulan, inspirasi resep harian, parenting, dan tips memilih produk pendamping makan."
+  canonical="/blog/"
+  nextUrl={pagination.hasNextPage ? '/blog/halaman/2/' : undefined}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        Pustaka Edukasi
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-5xl">
+        Artikel MPASI &amp; Parenting
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+        Jelajahi bacaan terkurasi seputar nutrisi bayi, tekstur MPASI, ide menu harian, dan pendampingan makan si kecil.
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-5">
+      <CategoryTabs activeCategorySlug={null} />
+      <SearchBar initialCategory="all" />
+    </div>
+
+    <section data-static-article-list aria-labelledby="blog-list-heading" class="mt-10">
+      <h2 id="blog-list-heading" class="sr-only">Daftar Artikel</h2>
+      {
+        pagination.items.length > 0 ? (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {pagination.items.map((article) => (
+              <BlogCard article={article} featuredVariant={article.featured} />
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-10 text-center">
+            <p class="font-serif text-xl font-bold text-[var(--dg-text-primary)]">
+              Belum ada artikel yang dipublikasikan
+            </p>
+          </div>
+        )
+      }
+
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        basePath="/blog"
+      />
+    </section>
+  </div>
+</Layout>

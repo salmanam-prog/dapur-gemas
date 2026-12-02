@@ -1,0 +1,43 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--dg-text-secondary)] sm:text-sm">
+    {
+      items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5">
+            {index > 0 && (
+              <span aria-hidden="true" class="text-[var(--dg-text-secondary)]/60">
+                /
+              </span>
+            )}
+            {isLast || !item.href ? (
+              <span
+                aria-current={isLast ? 'page' : undefined}
+                class="text-[var(--dg-text-primary)]"
+              >
+                {item.label}
+              </span>
+            ) : (
+              <a href={item.href} class="hover:text-[var(--dg-primary-aa)] hover:underline">
+                {item.label}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

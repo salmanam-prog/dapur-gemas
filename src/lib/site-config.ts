@@ -1,0 +1,31 @@
+/**
+ * Konfigurasi terpusat Dapur Gemas.
+ * Nilai kontak dan media sosial yang masih kosong akan otomatis disembunyikan di UI
+ * agar tidak menampilkan tautan mati.
+ */
+
+export const SITE_CONFIG = {
+  brandName: 'Dapur Gemas',
+  tagline: 'Media Edukasi MPASI & Parenting',
+  siteUrl: 'https://dapurgemas.vercel.app',
+  defaultLocale: 'id-ID',
+  defaultAuthor: 'Tim Editorial Dapur Gemas',
+  defaultDescription:
+    'Temukan panduan MPASI, informasi nutrisi bayi, inspirasi resep, dan tips parenting untuk menemani perjalanan tumbuh kembang si kecil.',
+  /**
+   * [ISI: Kontak & Media Sosial Resmi Dapur Gemas]
+   * Kosongkan string ('') jika belum tersedia agar tombol tidak ditampilkan.
+   */
+  contact: {
+    email: '', // Contoh: 'halo@dapurgemas.id'
+    whatsappNumber: '', // Contoh: '6281234567890' (format internasional tanpa +)
+    instagramUrl: '', // Contoh: 'https://instagram.com/dapurgemas'
+    instagramHandle: '', // Contoh: '@dapurgemas'
+  },
+  blog: {
+    pageSize: 6,
+    wordsPerMinute: 200,
+    maxRelatedArticles: 3,
+  },
+  fallbackCoverPath: '/images/placeholder-cover.svg',
+} as const;

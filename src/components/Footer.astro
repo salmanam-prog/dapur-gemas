@@ -1,0 +1,165 @@
+---
+import { CATEGORIES } from '../lib/categories';
+import { SITE_CONFIG } from '../lib/site-config';
+
+const currentYear = new Date().getFullYear();
+
+const email = SITE_CONFIG.contact.email.trim();
+const whatsapp = SITE_CONFIG.contact.whatsappNumber.trim();
+const instagramUrl = SITE_CONFIG.contact.instagramUrl.trim();
+const instagramHandle = SITE_CONFIG.contact.instagramHandle.trim();
+const hasAnyContact = Boolean(email || whatsapp || instagramUrl);
+---
+
+<footer class="mt-20 border-t border-[var(--dg-border)] bg-[var(--dg-bg-surface)]">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Identitas Brand -->
+      <div class="lg:col-span-1">
+        <a href="/" class="font-serif text-2xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+          {SITE_CONFIG.brandName}
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--dg-text-secondary)]">
+          Media edukasi MPASI, nutrisi bayi, inspirasi resep, dan parenting untuk menemani perjalanan tumbuh kembang si kecil usia 6–24 bulan.
+        </p>
+      </div>
+
+      <!-- Navigasi -->
+      <div>
+        <h2 class="font-serif text-base font-semibold text-[var(--dg-text-primary)]">
+          Jelajahi
+        </h2>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li>
+            <a href="/" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Beranda
+            </a>
+          </li>
+          <li>
+            <a href="/blog" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Semua Artikel
+            </a>
+          </li>
+          <li>
+            <a href="/panduan-mpasi" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Panduan MPASI
+            </a>
+          </li>
+          <li>
+            <a href="/tentang-kami" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Tentang Kami
+            </a>
+          </li>
+          <li>
+            <a href="/produk" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Produk Kami
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kategori Artikel -->
+      <div>
+        <h2 class="font-serif text-base font-semibold text-[var(--dg-text-primary)]">
+          Kategori Edukasi
+        </h2>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          {
+            CATEGORIES.map((category) => (
+              <li>
+                <a
+                  href={`/blog/kategori/${category.slug}`}
+                  class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]"
+                >
+                  {category.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Informasi & Kontak (sembunyikan item kosong) -->
+      <div>
+        <h2 class="font-serif text-base font-semibold text-[var(--dg-text-primary)]">
+          Informasi
+        </h2>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li>
+            <a href="/kebijakan-privasi" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Kebijakan Privasi
+            </a>
+          </li>
+          <li>
+            <a href="/disclaimer" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              Disclaimer Edukasi
+            </a>
+          </li>
+          <li>
+            <a href="/rss.xml" class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]">
+              RSS Feed
+            </a>
+          </li>
+        </ul>
+
+        {
+          hasAnyContact && (
+            <div class="mt-5 border-t border-[var(--dg-border)] pt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--dg-text-secondary)]">
+                Kontak &amp; Media Sosial
+              </p>
+              <ul class="mt-2.5 space-y-2 text-sm">
+                {email && (
+                  <li>
+                    <a
+                      href={`mailto:${email}`}
+                      class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]"
+                    >
+                      {email}
+                    </a>
+                  </li>
+                )}
+                {whatsapp && (
+                  <li>
+                    <a
+                      href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]"
+                    >
+                      WhatsApp Resmi
+                    </a>
+                  </li>
+                )}
+                {instagramUrl && (
+                  <li>
+                    <a
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]"
+                    >
+                      Instagram {instagramHandle || 'Dapur Gemas'}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--dg-border)] pt-6 text-xs text-[var(--dg-text-secondary)] sm:flex-row sm:items-center">
+      <p>&copy; {currentYear} {SITE_CONFIG.brandName}. Seluruh konten bersifat edukasi umum.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="/kebijakan-privasi" class="hover:text-[var(--dg-text-primary)]">
+          Kebijakan Privasi
+        </a>
+        <a href="/disclaimer" class="hover:text-[var(--dg-text-primary)]">
+          Disclaimer
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

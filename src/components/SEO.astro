@@ -1,0 +1,105 @@
+---
+import { toAbsoluteUrl, truncateMetaDescription, type JsonLdObject } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site-config';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  noindex?: boolean;
+  prevUrl?: string;
+  nextUrl?: string;
+  jsonLd?: JsonLdObject[];
+}
+
+const {
+  title,
+  description,
+  image = SITE_CONFIG.fallbackCoverPath,
+  imageAlt = `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
+  canonical,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
+  noindex = false,
+  prevUrl,
+  nextUrl,
+  jsonLd = [],
+} = Astro.props;
+
+const siteBase = Astro.site?.toString() ?? SITE_CONFIG.siteUrl;
+const safeDescription = truncateMetaDescription(description, 160);
+const canonicalUrl = canonical
+  ? toAbsoluteUrl(canonical, siteBase)
+  : toAbsoluteUrl(Astro.url.pathname, siteBase);
+const absoluteImage = toAbsoluteUrl(image, siteBase);
+const absolutePrev = prevUrl ? toAbsoluteUrl(prevUrl, siteBase) : undefined;
+const absoluteNext = nextUrl ? toAbsoluteUrl(nextUrl, siteBase) : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={safeDescription} />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
+{absolutePrev && <link rel="prev" href={absolutePrev} />}
+{absoluteNext && <link rel="next" href={absoluteNext} />}
+
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${SITE_CONFIG.brandName} RSS Feed`}
+  href={toAbsoluteUrl('/rss.xml', siteBase)}
+/>
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_CONFIG.brandName} />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={safeDescription} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={absoluteImage} />
+<meta property="og:image:alt" content={imageAlt} />
+
+{
+  type === 'article' && publishedTime && (
+    <meta property="article:published_time" content={publishedTime} />
+  )
+}
+{
+  type === 'article' && modifiedTime && (
+    <meta property="article:modified_time" content={modifiedTime} />
+  )
+}
+{
+  type === 'article' && author && (
+    <meta property="article:author" content={author} />
+  )
+}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={safeDescription} />
+<meta name="twitter:image" content={absoluteImage} />
+
+<!-- Structured Data (JSON-LD) -->
+{
+  jsonLd.map((schema) => (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+    />
+  ))
+}

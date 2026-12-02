@@ -1,0 +1,36 @@
+---
+import type { Article } from '../lib/types';
+import BlogCard from './BlogCard.astro';
+
+interface Props {
+  articles: Article[];
+}
+
+const { articles } = Astro.props;
+---
+
+{
+  articles.length > 0 && (
+    <section aria-labelledby="related-articles-heading" class="mt-14">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--dg-primary-aa)]">
+            Baca Juga
+          </p>
+          <h2 id="related-articles-heading" class="mt-1 font-serif text-2xl font-bold text-[var(--dg-text-primary)] sm:text-3xl">
+            Artikel Terkait
+          </h2>
+        </div>
+        <a href="/blog" class="text-sm font-semibold text-[var(--dg-primary-aa)] hover:underline">
+          Lihat semua &rarr;
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {articles.map((article) => (
+          <BlogCard article={article} />
+        ))}
+      </div>
+    </section>
+  )
+}

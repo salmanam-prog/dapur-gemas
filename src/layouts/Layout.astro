@@ -1,0 +1,119 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/playfair-display';
+import '../styles/global.css';
+import BackToTop from '../components/BackToTop.astro';
+import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import DummyModeBanner from '../components/DummyModeBanner.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import SEO from '../components/SEO.astro';
+import {
+  buildBreadcrumbJsonLd,
+  toAbsoluteUrl,
+  type JsonLdObject,
+} from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site-config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  noindex?: boolean;
+  prevUrl?: string;
+  nextUrl?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: JsonLdObject[];
+}
+
+const {
+  title = `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
+  description = SITE_CONFIG.defaultDescription,
+  image,
+  imageAlt,
+  canonical,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
+  noindex = false,
+  prevUrl,
+  nextUrl,
+  breadcrumbs,
+  jsonLd = [],
+} = Astro.props;
+
+const siteBase = Astro.site?.toString() ?? SITE_CONFIG.siteUrl;
+const resolvedCanonical = canonical
+  ? toAbsoluteUrl(canonical, siteBase)
+  : toAbsoluteUrl(Astro.url.pathname, siteBase);
+
+const combinedJsonLd: JsonLdObject[] = [...jsonLd];
+if (breadcrumbs && breadcrumbs.length > 0) {
+  combinedJsonLd.push(buildBreadcrumbJsonLd(breadcrumbs, resolvedCanonical, siteBase));
+}
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      canonical={canonical}
+      type={type}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      author={author}
+      noindex={noindex}
+      prevUrl={prevUrl}
+      nextUrl={nextUrl}
+      jsonLd={combinedJsonLd}
+    />
+
+    <!-- Terapkan tema sebelum render agar tidak terjadi kilatan warna (flash) -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('dg-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const useDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', useDark);
+        } catch {
+          // Abaikan jika penyimpanan lokal dibatasi
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-[var(--dg-bg-page)] text-[var(--dg-text-primary)] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--dg-primary-aa)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--dg-primary-contrast)]"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <DummyModeBanner />
+    <Navbar />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <BackToTop />
+  </body>
+</html>

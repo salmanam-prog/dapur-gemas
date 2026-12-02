@@ -1,0 +1,167 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Beranda' },
+  { href: '/blog', label: 'Artikel' },
+  { href: '/panduan-mpasi', label: 'Panduan MPASI' },
+  { href: '/tentang-kami', label: 'Tentang Kami' },
+  { href: '/produk', label: 'Produk Kami' },
+];
+
+function isActiveLink(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--dg-border)] bg-[var(--dg-bg-page)]/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <!-- Brand Logo -->
+    <a
+      href="/"
+      class="group inline-flex items-center gap-2.5 text-[var(--dg-text-primary)]"
+    >
+      <span
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#718875]/20 text-[#455D4A] dark:bg-[#718875]/30 dark:text-[#9EB8A2]"
+        aria-hidden="true"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </svg>
+      </span>
+      <span class="font-serif text-xl font-bold tracking-tight">Dapur Gemas</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
+      {
+        navLinks.map((link) => {
+          const active = isActiveLink(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                active
+                  ? 'bg-[var(--dg-bg-subtle)] text-[var(--dg-primary-aa)]'
+                  : 'text-[var(--dg-text-secondary)] hover:bg-[var(--dg-bg-subtle)]/70 hover:text-[var(--dg-text-primary)]'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Desktop Actions -->
+    <div class="hidden items-center gap-2 md:flex">
+      <a
+        href="/blog#pencarian-artikel"
+        aria-label="Cari artikel"
+        class="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-3.5 text-sm font-medium text-[var(--dg-text-secondary)] transition-colors hover:bg-[var(--dg-bg-subtle)] hover:text-[var(--dg-text-primary)]"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span>Cari</span>
+      </a>
+      <ThemeToggle idSuffix="desktop" />
+    </div>
+
+    <!-- Mobile Actions -->
+    <div class="flex items-center gap-2 md:hidden">
+      <a
+        href="/blog#pencarian-artikel"
+        aria-label="Cari artikel"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] text-[var(--dg-text-primary)]"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </a>
+      <ThemeToggle idSuffix="mobile" />
+      <button
+        type="button"
+        id="mobile-menu-button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] text-[var(--dg-text-primary)]"
+      >
+        <svg data-menu-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+        <svg data-menu-close class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu-panel"
+    class="hidden border-t border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-4 py-4 md:hidden"
+  >
+    <nav aria-label="Navigasi mobile" class="flex flex-col gap-1">
+      {
+        navLinks.map((link) => {
+          const active = isActiveLink(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                active
+                  ? 'bg-[var(--dg-bg-subtle)] text-[var(--dg-primary-aa)]'
+                  : 'text-[var(--dg-text-primary)] hover:bg-[var(--dg-bg-subtle)]/70'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-button');
+  const menuPanel = document.getElementById('mobile-menu-panel');
+
+  if (menuBtn && menuPanel) {
+    const iconOpen = menuBtn.querySelector('[data-menu-open]');
+    const iconClose = menuBtn.querySelector('[data-menu-close]');
+
+    const setMenuOpen = (isOpen: boolean) => {
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      menuPanel.classList.toggle('hidden', !isOpen);
+      iconOpen?.classList.toggle('hidden', isOpen);
+      iconClose?.classList.toggle('hidden', !isOpen);
+    };
+
+    menuBtn.addEventListener('click', () => {
+      const currentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+  }
+</script>

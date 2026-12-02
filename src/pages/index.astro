@@ -1,0 +1,213 @@
+---
+import BlogCard from '../components/BlogCard.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import Hero from '../components/Hero.astro';
+import NewsletterCTA from '../components/NewsletterCTA.astro';
+import ProductSoftSelling from '../components/ProductSoftSelling.astro';
+import Layout from '../layouts/Layout.astro';
+import { CATEGORIES } from '../lib/categories';
+import {
+  getAllPublishedArticles,
+  getFeaturedArticles,
+  getLatestArticles,
+} from '../lib/notion';
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site-config';
+
+const siteBase = Astro.site?.toString() ?? SITE_CONFIG.siteUrl;
+const homepageJsonLd = [
+  buildOrganizationJsonLd(siteBase),
+  buildWebSiteJsonLd(siteBase),
+];
+
+const allPublished = await getAllPublishedArticles();
+const featuredArticles = await getFeaturedArticles(3);
+const latestArticles = await getLatestArticles(3);
+
+const categoryCounts = new Map<string, number>();
+for (const article of allPublished) {
+  categoryCounts.set(
+    article.categorySlug,
+    (categoryCounts.get(article.categorySlug) ?? 0) + 1,
+  );
+}
+
+const nutrisiHighlights = allPublished
+  .filter((a) => a.categorySlug === 'nutrisi-bayi' || a.categorySlug === 'panduan-mpasi')
+  .slice(0, 3);
+---
+
+<Layout
+  title="Dapur Gemas — Media Edukasi MPASI & Parenting"
+  description="Temukan panduan MPASI, informasi nutrisi bayi, inspirasi resep, dan tips parenting untuk menemani perjalanan tumbuh kembang si kecil."
+  canonical="/"
+  image="/images/hero-editorial.svg"
+  imageAlt="Ilustrasi editorial Dapur Gemas untuk panduan MPASI dan parenting"
+  jsonLd={homepageJsonLd}
+>
+  {/* B. Hero */}
+  <Hero />
+
+  {/* C. Category Section (5 Kategori Resmi) */}
+  <section aria-labelledby="categories-heading" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        Topik Utama
+      </p>
+      <h2 id="categories-heading" class="mt-2 font-serif text-3xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+        Jelajahi Kategori Edukasi
+      </h2>
+      <p class="mt-3 text-base text-[var(--dg-text-secondary)]">
+        Lima topik pilihan yang disusun untuk mendampingi orang tua dari tahap awal MPASI hingga kebiasaan makan keluarga.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        CATEGORIES.map((category) => (
+          <CategoryCard
+            category={category}
+            articleCount={categoryCounts.get(category.slug) ?? 0}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  {/* D. Featured Articles */}
+  {
+    featuredArticles.length > 0 && (
+      <section aria-labelledby="featured-heading" class="border-t border-b border-[var(--dg-border)] bg-[var(--dg-bg-surface)]/55 py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-accent-aa)]">
+                Pilihan Editor
+              </p>
+              <h2 id="featured-heading" class="mt-2 font-serif text-3xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+                Artikel Unggulan
+              </h2>
+            </div>
+            <a href="/blog" class="text-sm font-semibold text-[var(--dg-primary-aa)] hover:underline">
+              Lihat semua artikel &rarr;
+            </a>
+          </div>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredArticles.map((article) => (
+              <BlogCard article={article} featuredVariant={true} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* E. Latest Articles (3 terbaru) */}
+  <section aria-labelledby="latest-heading" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+          Terbaru di Dapur Gemas
+        </p>
+        <h2 id="latest-heading" class="mt-2 font-serif text-3xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+          Artikel Terbaru
+        </h2>
+      </div>
+      <a href="/blog" class="text-sm font-semibold text-[var(--dg-primary-aa)] hover:underline">
+        Arsip lengkap &rarr;
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {latestArticles.map((article) => <BlogCard article={article} />)}
+    </div>
+  </section>
+
+  {/* F. Educational Highlight */}
+  <section aria-labelledby="edu-highlight-heading" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="rounded-3xl border border-[var(--dg-border)] bg-[#718875]/10 p-8 sm:p-10 lg:p-12 dark:bg-[#20251E]">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+            Fokus Edukasi
+          </p>
+          <h2 id="edu-highlight-heading" class="mt-2 font-serif text-3xl leading-snug font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-4xl">
+            Memahami Nutrisi, Menemani Tumbuh Kembang.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+            Setiap tahap usia 6 hingga 24 bulan memiliki kebutuhan tekstur, asupan zat besi, dan pengenalan rasa yang berbeda. Dapur Gemas merangkum bacaan terstruktur agar orang tua dapat menyiapkan makan harian dengan lebih tenang.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/blog/kategori/nutrisi-bayi"
+              class="inline-flex items-center rounded-full bg-[var(--dg-primary-aa)] px-5 py-2.5 text-sm font-semibold text-[var(--dg-primary-contrast)] transition-opacity hover:opacity-90"
+            >
+              Pelajari Nutrisi Bayi
+            </a>
+            <a
+              href="/panduan-mpasi"
+              class="inline-flex items-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--dg-text-primary)] hover:bg-[var(--dg-bg-subtle)]"
+            >
+              Lihat Panduan MPASI
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <ul class="space-y-3">
+            {
+              nutrisiHighlights.map((item) => (
+                <li>
+                  <a
+                    href={`/blog/${item.slug}`}
+                    class="flex items-start justify-between gap-4 rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-4 transition-colors hover:border-[#718875]"
+                  >
+                    <div>
+                      <span class="text-xs font-semibold text-[var(--dg-primary-aa)]">
+                        {item.category}
+                      </span>
+                      <p class="mt-1 font-serif text-base font-bold text-[var(--dg-text-primary)]">
+                        {item.title}
+                      </p>
+                    </div>
+                    <span aria-hidden="true" class="mt-1 shrink-0 text-[var(--dg-primary-aa)]">
+                      &rarr;
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* G. Product Soft Selling */}
+  <section aria-label="Pengenalan Produk Dapur Gemas" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <ProductSoftSelling variant="homepage" />
+  </section>
+
+  {/* H. Closing CTA + Newsletter Visual */}
+  <section aria-label="Ajakan Menjelajahi Artikel" class="mx-auto max-w-6xl space-y-10 px-4 pb-6 sm:px-6">
+    <NewsletterCTA />
+
+    <div class="rounded-3xl border border-[var(--dg-border)] bg-[var(--dg-bg-subtle)]/65 p-8 text-center sm:p-12">
+      <h2 class="font-serif text-3xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+        Siap Menjelajahi Bacaan Lainnya?
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[var(--dg-text-secondary)]">
+        Temukan artikel berdasarkan usia, topik nutrisi, resep harian, atau gunakan fitur pencarian untuk menemukan jawaban atas pertanyaan MPASI Anda.
+      </p>
+      <div class="mt-7">
+        <a
+          href="/blog"
+          class="inline-flex items-center justify-center rounded-full bg-[var(--dg-primary-aa)] px-7 py-3.5 text-sm font-semibold text-[var(--dg-primary-contrast)] shadow-sm transition-opacity hover:opacity-90"
+        >
+          Jelajahi Artikel
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

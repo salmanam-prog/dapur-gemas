@@ -1,0 +1,72 @@
+---
+import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Kebijakan Privasi' },
+];
+---
+
+<Layout
+  title="Kebijakan Privasi | Dapur Gemas"
+  description="Kebijakan Privasi website Dapur Gemas mengenai penggunaan data, preferensi tema browser, dan tautan eksternal."
+  canonical="/kebijakan-privasi/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <h1 class="font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+      Kebijakan Privasi
+    </h1>
+    <p class="mt-3 text-sm text-[var(--dg-text-secondary)]">
+      Terakhir diperbarui: [ISI: tanggal berlaku resmi]
+    </p>
+
+    <aside
+      role="note"
+      class="mt-6 rounded-2xl border border-[#C88E76]/45 bg-[#E8DDCC]/40 p-4 text-sm text-[var(--dg-text-secondary)] dark:bg-[#2A3127]"
+    >
+      <strong class="text-[var(--dg-accent-aa)]">Catatan Placeholder:</strong> Dokumen ini adalah kerangka awal kebijakan privasi. Silakan lengkapi bagian bertanda <code class="rounded bg-black/5 px-1 dark:bg-white/10">[ISI: ...]</code> sesuai identitas pengelola resmi.
+    </aside>
+
+    <div class="mt-8 space-y-6 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          1. Informasi Umum
+        </h2>
+        <p class="mt-2">
+          Website Dapur Gemas dikelola oleh <strong>[ISI: nama pemilik / badan usaha resmi]</strong> sebagai media edukasi MPASI dan parenting.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          2. Data yang Disimpan di Browser Anda
+        </h2>
+        <p class="mt-2">
+          Website ini bersifat statis dan tidak mengumpulkan data pribadi sensitif secara otomatis. Kami hanya menyimpan pilihan tema tampilan (mode terang atau mode gelap) pada penyimpanan lokal browser (<code class="rounded bg-[var(--dg-bg-subtle)] px-1.5 py-0.5 text-sm">localStorage</code>) agar kenyamanan membaca Anda tetap terjaga saat membuka halaman lain.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          3. Tautan ke Situs Lain
+        </h2>
+        <p class="mt-2">
+          Artikel atau halaman tertentu dapat memuat tautan referensi atau saluran eksternal (misalnya WhatsApp atau situs kesehatan resmi). Kebijakan privasi situs pihak ketiga tersebut berada di luar kendali Dapur Gemas.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          4. Kontak Terkait Privasi
+        </h2>
+        <p class="mt-2">
+          Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui: <strong>[ISI: alamat email resmi pengelola]</strong>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

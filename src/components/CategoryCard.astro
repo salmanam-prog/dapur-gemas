@@ -1,0 +1,35 @@
+---
+import type { CategoryInfo } from '../lib/types';
+
+interface Props {
+  category: CategoryInfo;
+  articleCount: number;
+}
+
+const { category, articleCount } = Astro.props;
+---
+
+<a
+  href={`/blog/kategori/${category.slug}`}
+  class="group flex h-full flex-col justify-between rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#718875] hover:shadow-sm"
+>
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#718875]" aria-hidden="true" />
+      <span class="text-xs font-medium text-[var(--dg-text-secondary)]">
+        {articleCount} artikel
+      </span>
+    </div>
+    <h3 class="mt-4 font-serif text-xl font-bold text-[var(--dg-text-primary)] group-hover:text-[var(--dg-primary-aa)]">
+      {category.name}
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-[var(--dg-text-secondary)]">
+      {category.description}
+    </p>
+  </div>
+
+  <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--dg-primary-aa)]">
+    <span>Lihat artikel</span>
+    <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+  </span>
+</a>

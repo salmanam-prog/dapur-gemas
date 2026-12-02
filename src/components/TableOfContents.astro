@@ -1,0 +1,76 @@
+---
+import type { TocHeading } from '../lib/types';
+
+interface Props {
+  headings: TocHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+{
+  headings.length > 0 && (
+    <aside aria-label="Daftar isi artikel" class="rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-5">
+      <!-- Mobile collapsible / Desktop always open via details -->
+      <details open class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-serif text-base font-bold text-[var(--dg-text-primary)]">
+          <span>Daftar Isi</span>
+          <span class="text-xs font-sans font-medium text-[var(--dg-text-secondary)] lg:hidden">
+            Tampilkan / Tutup
+          </span>
+        </summary>
+        <nav class="mt-4">
+          <ol class="space-y-2 border-l border-[var(--dg-border)] pl-3 text-sm">
+            {headings.map((heading) => (
+              <li class={heading.level === 3 ? 'pl-3 text-xs' : ''}>
+                <a
+                  href={`#${heading.id}`}
+                  data-toc-link={heading.id}
+                  class="block py-0.5 leading-snug text-[var(--dg-text-secondary)] transition-colors hover:text-[var(--dg-primary-aa)]"
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    </aside>
+  )
+}
+
+<script>
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const headingElements = tocLinks
+      .map((link) => {
+        const id = link.dataset.tocLink;
+        return id ? document.getElementById(id) : null;
+      })
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const setActive = (activeId: string) => {
+      tocLinks.forEach((link) => {
+        const isMatch = link.dataset.tocLink === activeId;
+        link.classList.toggle('font-semibold', isMatch);
+        link.classList.toggle('text-[var(--dg-primary-aa)]', isMatch);
+        link.classList.toggle('text-[var(--dg-text-secondary)]', !isMatch);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target?.id) {
+          setActive(visible.target.id);
+        }
+      },
+      {
+        rootMargin: '-96px 0px -65% 0px',
+        threshold: 0.1,
+      },
+    );
+
+    headingElements.forEach((el) => observer.observe(el));
+  }
+</script>

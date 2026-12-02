@@ -1,0 +1,105 @@
+---
+import BlogCard from '../components/BlogCard.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import HealthDisclaimer from '../components/HealthDisclaimer.astro';
+import ProductSoftSelling from '../components/ProductSoftSelling.astro';
+import Layout from '../layouts/Layout.astro';
+import { getArticlesByCategory } from '../lib/notion';
+
+const panduanArticles = await getArticlesByCategory('panduan-mpasi');
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Panduan MPASI' },
+];
+---
+
+<Layout
+  title="Panduan MPASI | Dapur Gemas"
+  description="Halaman pilar Panduan MPASI Dapur Gemas: memahami tanda kesiapan, tekstur bertahap, jadwal makan, dan kumpulan artikel panduan MPASI."
+  canonical="/panduan-mpasi/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        Halaman Pilar Edukasi
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-5xl">
+        Panduan Memulai &amp; Menjalani MPASI
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)] sm:text-lg">
+        Memasuki fase Makanan Pendamping ASI (MPASI) pada usia 6 hingga 24 bulan adalah proses belajar bersama antara orang tua dan anak. Di halaman ini, kami mengumpulkan panduan dasar agar perjalanan makan pertama si kecil terasa lebih terarah dan tenang.
+      </p>
+    </header>
+
+    {/* Pengantar Editorial Pilar */}
+    <section
+      aria-labelledby="pilar-intro-heading"
+      class="mt-10 grid gap-6 rounded-3xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-6 sm:p-8 md:grid-cols-3"
+    >
+      <div>
+        <h2 id="pilar-intro-heading" class="font-serif text-xl font-bold text-[var(--dg-text-primary)]">
+          1. Kesiapan &amp; Tekstur
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--dg-text-secondary)]">
+          Amati tanda kesiapan fisik bayi serta naikkan tekstur makanan secara bertahap mulai dari lumat, cincang halus, hingga makanan keluarga sesuai usia.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-serif text-xl font-bold text-[var(--dg-text-primary)]">
+          2. Komposisi Seimbang
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--dg-text-secondary)]">
+          Padukan karbohidrat, protein hewani, sayur/buah secukupnya, dan sumber lemak tambahan agar kebutuhan energi harian anak terpenuhi.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-serif text-xl font-bold text-[var(--dg-text-primary)]">
+          3. Rutinitas Tanpa Paksaan
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--dg-text-secondary)]">
+          Terapkan jadwal makan yang konsisten, hindari distraksi layar, dan hargai sinyal lapar-kenyang si kecil dengan suasana makan yang positif.
+        </p>
+      </div>
+    </section>
+
+    {/* Kumpulan Artikel Kategori Panduan MPASI */}
+    <section aria-labelledby="pilar-articles-heading" class="mt-14">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 id="pilar-articles-heading" class="font-serif text-3xl font-bold text-[var(--dg-text-primary)]">
+            Artikel Panduan MPASI
+          </h2>
+          <p class="mt-1 text-sm text-[var(--dg-text-secondary)]">
+            Menampilkan {panduanArticles.length} artikel dalam kategori Panduan MPASI.
+          </p>
+        </div>
+        <a
+          href="/blog/kategori/panduan-mpasi"
+          class="text-sm font-semibold text-[var(--dg-primary-aa)] hover:underline"
+        >
+          Buka arsip kategori &rarr;
+        </a>
+      </div>
+
+      {
+        panduanArticles.length > 0 ? (
+          <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {panduanArticles.map((article) => (
+              <BlogCard article={article} />
+            ))}
+          </div>
+        ) : (
+          <p class="mt-6 rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-6 text-sm text-[var(--dg-text-secondary)]">
+            Belum ada artikel di kategori Panduan MPASI saat ini.
+          </p>
+        )
+      }
+    </section>
+
+    <HealthDisclaimer />
+    <ProductSoftSelling variant="article" />
+  </div>
+</Layout>

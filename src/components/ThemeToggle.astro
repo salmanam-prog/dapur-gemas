@@ -1,0 +1,89 @@
+---
+interface Props {
+  idSuffix?: string;
+}
+
+const { idSuffix = 'desktop' } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  id={`theme-toggle-${idSuffix}`}
+  aria-label="Ubah tema warna terang atau gelap"
+  aria-pressed="false"
+  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] text-[var(--dg-text-primary)] transition-colors hover:bg-[var(--dg-bg-subtle)]"
+>
+  <!-- Sun icon (shown in dark mode to switch to light) -->
+  <svg
+    data-icon-sun
+    class="hidden h-5 w-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+
+  <!-- Moon icon (shown in light mode to switch to dark) -->
+  <svg
+    data-icon-moon
+    class="h-5 w-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+</button>
+
+<script>
+  function syncThemeButtons(isDark: boolean): void {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute(
+        'aria-label',
+        isDark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap',
+      );
+      const sun = btn.querySelector('[data-icon-sun]');
+      const moon = btn.querySelector('[data-icon-moon]');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', !isDark);
+        moon.classList.toggle('hidden', isDark);
+      }
+    });
+  }
+
+  function initThemeToggles(): void {
+    const isDarkInitially = document.documentElement.classList.contains('dark');
+    syncThemeButtons(isDarkInitially);
+
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const nextIsDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextIsDark);
+        try {
+          localStorage.setItem('dg-theme', nextIsDark ? 'dark' : 'light');
+        } catch {
+          // Abaikan jika localStorage tidak tersedia
+        }
+        syncThemeButtons(nextIsDark);
+      });
+    });
+  }
+
+  initThemeToggles();
+</script>

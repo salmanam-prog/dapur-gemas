@@ -1,0 +1,72 @@
+---
+import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Disclaimer Edukasi' },
+];
+---
+
+<Layout
+  title="Disclaimer Edukasi | Dapur Gemas"
+  description="Disclaimer resmi Dapur Gemas: seluruh artikel MPASI dan nutrisi bayi bersifat edukasi umum dan tidak menggantikan saran tenaga kesehatan."
+  canonical="/disclaimer/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <h1 class="font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)]">
+      Disclaimer Edukasi
+    </h1>
+    <p class="mt-3 text-sm text-[var(--dg-text-secondary)]">
+      Terakhir diperbarui: [ISI: tanggal berlaku resmi]
+    </p>
+
+    <aside
+      role="note"
+      class="mt-6 rounded-2xl border border-[#C88E76]/45 bg-[#E8DDCC]/40 p-4 text-sm text-[var(--dg-text-secondary)] dark:bg-[#2A3127]"
+    >
+      <strong class="text-[var(--dg-accent-aa)]">Catatan Placeholder:</strong> Lengkapi bagian bertanda <code class="rounded bg-black/5 px-1 dark:bg-white/10">[ISI: ...]</code> sesuai identitas penanggung jawab resmi Dapur Gemas.
+    </aside>
+
+    <div class="mt-8 space-y-6 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          1. Tujuan Edukasi Umum
+        </h2>
+        <p class="mt-2">
+          Seluruh artikel, panduan, resep, dan informasi yang dipublikasikan di Dapur Gemas disusun untuk tujuan edukasi umum bagi orang tua seputar MPASI, nutrisi bayi, dan parenting.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          2. Bukan Pengganti Nasihat Medis
+        </h2>
+        <p class="mt-2">
+          Konten di website ini tidak dimaksudkan sebagai diagnosis, pengobatan, terapi, ataupun pengganti konsultasi langsung dengan dokter spesialis anak, dokter umum, bidan, atau ahli gizi. Setiap anak memiliki kondisi kesehatan, riwayat alergi, dan kebutuhan tumbuh kembang yang berbeda.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          3. Informasi Produk
+        </h2>
+        <p class="mt-2">
+          Produk abon bayi dan kremesan bayi yang diperkenalkan di Dapur Gemas merupakan pelengkap makanan keluarga dan bukan produk medis atau terapi kesehatan. Orang tua diharapkan selalu memeriksa daftar komposisi, informasi alergen, serta menyesuaikan dengan usia dan kondisi anak.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          4. Kontak Penanggung Jawab
+        </h2>
+        <p class="mt-2">
+          Penanggung jawab konten: <strong>[ISI: nama penanggung jawab &amp; email resmi Dapur Gemas]</strong>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

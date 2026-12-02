@@ -1,0 +1,44 @@
+---
+---
+
+<button
+  type="button"
+  id="back-to-top"
+  aria-label="Kembali ke atas halaman"
+  class="pointer-events-none fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] text-[var(--dg-text-primary)] opacity-0 shadow-md transition-all duration-200 hover:bg-[var(--dg-bg-subtle)]"
+>
+  <svg
+    class="h-5 w-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+</button>
+
+<script>
+  const backToTopBtn = document.getElementById('back-to-top');
+
+  if (backToTopBtn) {
+    const toggleVisibility = () => {
+      const visible = window.scrollY > 400;
+      backToTopBtn.classList.toggle('opacity-0', !visible);
+      backToTopBtn.classList.toggle('pointer-events-none', !visible);
+      backToTopBtn.classList.toggle('translate-y-3', !visible);
+      backToTopBtn.classList.toggle('opacity-100', visible);
+      backToTopBtn.classList.toggle('translate-y-0', visible);
+    };
+
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    toggleVisibility();
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+</script>

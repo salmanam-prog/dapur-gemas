@@ -1,0 +1,81 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath: string; // Contoh: '/blog' atau '/blog/kategori/panduan-mpasi'
+}
+
+const { currentPage, totalPages, basePath } = Astro.props;
+
+function pageHref(page: number): string {
+  return page <= 1 ? basePath : `${basePath}/halaman/${page}`;
+}
+
+const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+---
+
+{
+  totalPages > 1 && (
+    <nav aria-label="Navigasi halaman artikel" class="mt-12 flex flex-wrap items-center justify-center gap-2">
+      {currentPage > 1 ? (
+        <a
+          href={pageHref(currentPage - 1)}
+          rel="prev"
+          class="inline-flex items-center gap-1 rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--dg-text-primary)] transition-colors hover:bg-[var(--dg-bg-subtle)]"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Sebelumnya</span>
+        </a>
+      ) : (
+        <span
+          aria-disabled="true"
+          class="inline-flex items-center gap-1 rounded-full border border-[var(--dg-border)] px-4 py-2 text-sm font-medium text-[var(--dg-text-secondary)]/50"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Sebelumnya</span>
+        </span>
+      )}
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        {pages.map((page) => {
+          const isCurrent = page === currentPage;
+          return isCurrent ? (
+            <span
+              aria-current="page"
+              class="inline-flex h-10 min-w-10 items-center justify-center rounded-full bg-[var(--dg-primary-aa)] px-3 text-sm font-semibold text-[var(--dg-primary-contrast)]"
+            >
+              {page}
+            </span>
+          ) : (
+            <a
+              href={pageHref(page)}
+              aria-label={`Halaman ${page}`}
+              class="inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-3 text-sm font-medium text-[var(--dg-text-primary)] transition-colors hover:bg-[var(--dg-bg-subtle)]"
+            >
+              {page}
+            </a>
+          );
+        })}
+      </div>
+
+      {currentPage < totalPages ? (
+        <a
+          href={pageHref(currentPage + 1)}
+          rel="next"
+          class="inline-flex items-center gap-1 rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--dg-text-primary)] transition-colors hover:bg-[var(--dg-bg-subtle)]"
+        >
+          <span>Berikutnya</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      ) : (
+        <span
+          aria-disabled="true"
+          class="inline-flex items-center gap-1 rounded-full border border-[var(--dg-border)] px-4 py-2 text-sm font-medium text-[var(--dg-text-secondary)]/50"
+        >
+          <span>Berikutnya</span>
+          <span aria-hidden="true">&rarr;</span>
+        </span>
+      )}
+    </nav>
+  )
+}

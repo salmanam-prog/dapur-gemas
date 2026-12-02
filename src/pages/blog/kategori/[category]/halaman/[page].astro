@@ -1,0 +1,111 @@
+---
+import BlogCard from '../../../../../components/BlogCard.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../../../../../components/Breadcrumbs.astro';
+import CategoryTabs from '../../../../../components/CategoryTabs.astro';
+import Pagination from '../../../../../components/Pagination.astro';
+import SearchBar from '../../../../../components/SearchBar.astro';
+import Layout from '../../../../../layouts/Layout.astro';
+import { CATEGORIES } from '../../../../../lib/categories';
+import { getArticlesByCategory, paginateItems } from '../../../../../lib/notion';
+import { SITE_CONFIG } from '../../../../../lib/site-config';
+import type { CategoryInfo } from '../../../../../lib/types';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const category of CATEGORIES) {
+    const articles = await getArticlesByCategory(category.slug);
+    const totalPages = Math.max(
+      1,
+      Math.ceil(articles.length / SITE_CONFIG.blog.pageSize),
+    );
+
+    for (let page = 2; page <= totalPages; page += 1) {
+      paths.push({
+        params: {
+          category: category.slug,
+          page: String(page),
+        },
+        props: {
+          categoryInfo: category,
+          pageNumber: page,
+        },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  categoryInfo: CategoryInfo;
+  pageNumber: number;
+}
+
+const { categoryInfo, pageNumber } = Astro.props;
+const categoryArticles = await getArticlesByCategory(categoryInfo.slug);
+const pagination = paginateItems(categoryArticles, pageNumber);
+
+const basePath = `/blog/kategori/${categoryInfo.slug}`;
+const prevUrl =
+  pagination.currentPage === 2
+    ? `${basePath}/`
+    : `${basePath}/halaman/${pagination.currentPage - 1}/`;
+const nextUrl = pagination.hasNextPage
+  ? `${basePath}/halaman/${pagination.currentPage + 1}/`
+  : undefined;
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Artikel', href: '/blog/' },
+  { label: categoryInfo.name, href: `${basePath}/` },
+  { label: `Halaman ${pagination.currentPage}` },
+];
+---
+
+<Layout
+  title={`${categoryInfo.name} — Halaman ${pagination.currentPage} | Dapur Gemas`}
+  description={`${categoryInfo.description} Halaman ${pagination.currentPage}.`}
+  canonical={`${basePath}/halaman/${pagination.currentPage}/`}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        {categoryInfo.name} &bull; Halaman {pagination.currentPage} dari {pagination.totalPages}
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-5xl">
+        {categoryInfo.name}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+        {categoryInfo.description}
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-5">
+      <CategoryTabs activeCategorySlug={categoryInfo.slug} />
+      <SearchBar initialCategory={categoryInfo.slug} />
+    </div>
+
+    <section data-static-article-list aria-labelledby="cat-page-list-heading" class="mt-10">
+      <h2 id="cat-page-list-heading" class="sr-only">
+        Daftar Artikel {categoryInfo.name} Halaman {pagination.currentPage}
+      </h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {pagination.items.map((article) => (
+          <BlogCard article={article} featuredVariant={article.featured} />
+        ))}
+      </div>
+
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        basePath={basePath}
+      />
+    </section>
+  </div>
+</Layout>

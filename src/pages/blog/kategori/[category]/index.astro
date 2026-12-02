@@ -1,0 +1,100 @@
+---
+import BlogCard from '../../../../components/BlogCard.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../../../../components/Breadcrumbs.astro';
+import CategoryTabs from '../../../../components/CategoryTabs.astro';
+import Pagination from '../../../../components/Pagination.astro';
+import SearchBar from '../../../../components/SearchBar.astro';
+import Layout from '../../../../layouts/Layout.astro';
+import { CATEGORIES } from '../../../../lib/categories';
+import { getArticlesByCategory, paginateItems } from '../../../../lib/notion';
+import type { CategoryInfo } from '../../../../lib/types';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { categoryInfo: category },
+  }));
+}
+
+interface Props {
+  categoryInfo: CategoryInfo;
+}
+
+const { categoryInfo } = Astro.props;
+const categoryArticles = await getArticlesByCategory(categoryInfo.slug);
+const pagination = paginateItems(categoryArticles, 1);
+
+const canonicalPath = `/blog/kategori/${categoryInfo.slug}/`;
+const nextUrl = pagination.hasNextPage
+  ? `/blog/kategori/${categoryInfo.slug}/halaman/2/`
+  : undefined;
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Artikel', href: '/blog/' },
+  { label: categoryInfo.name },
+];
+---
+
+<Layout
+  title={`${categoryInfo.name} | Artikel Dapur Gemas`}
+  description={categoryInfo.description}
+  canonical={canonicalPath}
+  nextUrl={nextUrl}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        Kategori Edukasi
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-5xl">
+        {categoryInfo.name}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+        {categoryInfo.description}
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-5">
+      <CategoryTabs activeCategorySlug={categoryInfo.slug} />
+      <SearchBar initialCategory={categoryInfo.slug} />
+    </div>
+
+    <section data-static-article-list aria-labelledby="cat-list-heading" class="mt-10">
+      <h2 id="cat-list-heading" class="sr-only">Daftar Artikel Kategori {categoryInfo.name}</h2>
+      {
+        pagination.items.length > 0 ? (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {pagination.items.map((article) => (
+              <BlogCard article={article} featuredVariant={article.featured} />
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-10 text-center">
+            <p class="font-serif text-xl font-bold text-[var(--dg-text-primary)]">
+              Belum ada artikel di kategori {categoryInfo.name}
+            </p>
+            <p class="mt-2 text-sm text-[var(--dg-text-secondary)]">
+              Silakan jelajahi kategori lainnya atau kembali ke daftar semua artikel.
+            </p>
+            <a
+              href="/blog"
+              class="mt-5 inline-flex items-center rounded-full bg-[var(--dg-primary-aa)] px-5 py-2.5 text-sm font-semibold text-[var(--dg-primary-contrast)]"
+            >
+              Lihat Semua Artikel
+            </a>
+          </div>
+        )
+      }
+
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        basePath={`/blog/kategori/${categoryInfo.slug}`}
+      />
+    </section>
+  </div>
+</Layout>

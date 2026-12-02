@@ -1,0 +1,43 @@
+---
+import { CATEGORIES } from '../lib/categories';
+
+interface Props {
+  activeCategorySlug?: string | null; // null/undefined = 'Semua'
+}
+
+const { activeCategorySlug = null } = Astro.props;
+const isAllActive = !activeCategorySlug;
+---
+
+<nav aria-label="Filter kategori artikel" class="flex flex-wrap items-center gap-2">
+  <a
+    href="/blog"
+    aria-current={isAllActive ? 'page' : undefined}
+    class={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+      isAllActive
+        ? 'bg-[var(--dg-primary-aa)] text-[var(--dg-primary-contrast)]'
+        : 'border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] text-[var(--dg-text-primary)] hover:bg-[var(--dg-bg-subtle)]'
+    }`}
+  >
+    Semua Artikel
+  </a>
+
+  {
+    CATEGORIES.map((category) => {
+      const isActive = activeCategorySlug === category.slug;
+      return (
+        <a
+          href={`/blog/kategori/${category.slug}`}
+          aria-current={isActive ? 'page' : undefined}
+          class={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+            isActive
+              ? 'bg-[var(--dg-primary-aa)] text-[var(--dg-primary-contrast)]'
+              : 'border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] text-[var(--dg-text-primary)] hover:bg-[var(--dg-bg-subtle)]'
+          }`}
+        >
+          {category.name}
+        </a>
+      );
+    })
+  }
+</nav>

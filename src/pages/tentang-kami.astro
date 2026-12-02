@@ -1,0 +1,73 @@
+---
+import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang Kami' },
+];
+---
+
+<Layout
+  title="Tentang Kami | Dapur Gemas"
+  description="Mengenal Dapur Gemas: media edukasi MPASI, nutrisi bayi, dan parenting yang hangat serta mudah diakses oleh orang tua Indonesia."
+  canonical="/tentang-kami/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 md:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header>
+      <p class="text-xs font-semibold tracking-wider uppercase text-[var(--dg-primary-aa)]">
+        Tentang Dapur Gemas
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-[var(--dg-text-primary)] sm:text-5xl">
+        Menemani Orang Tua dengan Edukasi yang Tenang &amp; Praktis
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--dg-text-secondary)] sm:text-lg">
+        Dapur Gemas hadir sebagai media edukasi seputar Makanan Pendamping ASI (MPASI), nutrisi bayi usia 6–24 bulan, inspirasi resep harian, dan pendampingan parenting untuk orang tua di Indonesia.
+      </p>
+    </header>
+
+    <div class="mt-10 space-y-8 text-base leading-relaxed text-[var(--dg-text-secondary)]">
+      <section class="rounded-3xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-6 sm:p-8">
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          Pendekatan Kami
+        </h2>
+        <p class="mt-3">
+          Kami percaya bahwa perjalanan MPASI tidak seharusnya terasa menakutkan atau penuh tekanan. Karena itu, Dapur Gemas mengutamakan konten edukasi yang informatif, terstruktur, dan berhati-hati dalam menyampaikan informasi kesehatan tanpa klaim berlebihan.
+        </p>
+        <p class="mt-3">
+          Selain berbagi bacaan edukatif, kami juga menyediakan alternatif produk pendamping makan seperti abon bayi dan kremesan bayi sebagai opsi praktis untuk melengkapi menu rumahan ketika orang tua membutuhkan kepraktisan.
+        </p>
+      </section>
+
+      <section class="rounded-3xl border border-[#C88E76]/45 bg-[#E8DDCC]/40 p-6 sm:p-8 dark:bg-[#2A3127]">
+        <h2 class="font-serif text-2xl font-bold text-[var(--dg-text-primary)]">
+          Profil Dapur &amp; Tim Pengelola
+        </h2>
+        <p class="mt-3">
+          <strong>[ISI: Cerita singkat latar belakang berdirinya Dapur Gemas, tahun berdiri, kota/lokasi dapur produksi, dan nama tim/pendiri dari pemilik proyek]</strong>
+        </p>
+        <p class="mt-3 text-sm">
+          Catatan: Bagian di atas ditandai sebagai placeholder agar informasi usaha yang tampil di website 100% sesuai fakta resmi dari pemilik Dapur Gemas.
+        </p>
+      </section>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href="/panduan-mpasi"
+          class="inline-flex items-center rounded-full bg-[var(--dg-primary-aa)] px-6 py-3 text-sm font-semibold text-[var(--dg-primary-contrast)] transition-opacity hover:opacity-90"
+        >
+          Baca Panduan MPASI
+        </a>
+        <a
+          href="/produk"
+          class="inline-flex items-center rounded-full border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--dg-text-primary)] hover:bg-[var(--dg-bg-subtle)]"
+        >
+          Kenali Produk Kami
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

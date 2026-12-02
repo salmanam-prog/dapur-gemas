@@ -1,0 +1,252 @@
+---
+import type { NotionBlockNode } from '../lib/types';
+import RichText from './RichText.astro';
+
+interface Props {
+  blocks: NotionBlockNode[];
+  isNested?: boolean;
+}
+
+const { blocks, isNested = false } = Astro.props;
+
+type GroupedEntry =
+  | {
+      kind: 'bulleted_list';
+      items: Extract<NotionBlockNode, { type: 'bulleted_list_item' }>[];
+    }
+  | {
+      kind: 'numbered_list';
+      items: Extract<NotionBlockNode, { type: 'numbered_list_item' }>[];
+    }
+  | {
+      kind: 'block';
+      block: NotionBlockNode;
+    };
+
+function groupBlocks(input: NotionBlockNode[]): GroupedEntry[] {
+  const result: GroupedEntry[] = [];
+
+  for (const block of input) {
+    if (block.type === 'bulleted_list_item') {
+      const prev = result[result.length - 1];
+      if (prev && prev.kind === 'bulleted_list') {
+        prev.items.push(block);
+      } else {
+        result.push({ kind: 'bulleted_list', items: [block] });
+      }
+      continue;
+    }
+
+    if (block.type === 'numbered_list_item') {
+      const prev = result[result.length - 1];
+      if (prev && prev.kind === 'numbered_list') {
+        prev.items.push(block);
+      } else {
+        result.push({ kind: 'numbered_list', items: [block] });
+      }
+      continue;
+    }
+
+    result.push({ kind: 'block', block });
+  }
+
+  return result;
+}
+
+const grouped = groupBlocks(blocks);
+---
+
+<div class={isNested ? 'mt-2 space-y-2' : 'space-y-5 text-base leading-relaxed text-[#30352F] dark:text-[#ECE8DF]'}>
+  {
+    grouped.map((entry) => {
+      if (entry.kind === 'bulleted_list') {
+        return (
+          <ul class="list-disc space-y-2 pl-6 marker:text-[#718875]">
+            {entry.items.map((item) => (
+              <li>
+                <RichText segments={item.richText} />
+                {item.children.length > 0 && (
+                  <Astro.self blocks={item.children} isNested={true} />
+                )}
+              </li>
+            ))}
+          </ul>
+        );
+      }
+
+      if (entry.kind === 'numbered_list') {
+        return (
+          <ol class="list-decimal space-y-2 pl-6 marker:font-medium marker:text-[#718875]">
+            {entry.items.map((item) => (
+              <li>
+                <RichText segments={item.richText} />
+                {item.children.length > 0 && (
+                  <Astro.self blocks={item.children} isNested={true} />
+                )}
+              </li>
+            ))}
+          </ol>
+        );
+      }
+
+      const { block } = entry;
+
+      switch (block.type) {
+        case 'paragraph':
+          return block.richText.length === 0 && block.children.length === 0 ? (
+            <div class="h-2" aria-hidden="true" />
+          ) : (
+            <div>
+              <p class="leading-relaxed">
+                <RichText segments={block.richText} />
+              </p>
+              {block.children.length > 0 && (
+                <div class="pl-4">
+                  <Astro.self blocks={block.children} isNested={true} />
+                </div>
+              )}
+            </div>
+          );
+
+        case 'heading_1':
+          return (
+            <h2
+              id={block.headingId}
+              class="mt-8 scroll-mt-24 font-serif text-2xl font-bold tracking-tight text-[#30352F] sm:text-3xl dark:text-[#F8F5ED]"
+            >
+              <RichText segments={block.richText} />
+            </h2>
+          );
+
+        case 'heading_2':
+          return (
+            <h2
+              id={block.headingId}
+              class="mt-8 scroll-mt-24 font-serif text-2xl font-bold tracking-tight text-[#30352F] dark:text-[#F8F5ED]"
+            >
+              <RichText segments={block.richText} />
+            </h2>
+          );
+
+        case 'heading_3':
+          return (
+            <h3
+              id={block.headingId}
+              class="mt-6 scroll-mt-24 font-serif text-xl font-semibold tracking-tight text-[#30352F] dark:text-[#F8F5ED]"
+            >
+              <RichText segments={block.richText} />
+            </h3>
+          );
+
+        case 'to_do':
+          return (
+            <div class="flex items-start gap-3">
+              <span
+                role="checkbox"
+                aria-checked={block.checked ? 'true' : 'false'}
+                class={`mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${
+                  block.checked
+                    ? 'border-[#718875] bg-[#718875] text-white'
+                    : 'border-[#718875]/50 bg-transparent'
+                }`}
+              >
+                {block.checked ? '✓' : ''}
+              </span>
+              <div class="flex-1">
+                <span class={block.checked ? 'text-[#30352F]/70 line-through dark:text-[#ECE8DF]/70' : ''}>
+                  <RichText segments={block.richText} />
+                </span>
+                {block.children.length > 0 && (
+                  <Astro.self blocks={block.children} isNested={true} />
+                )}
+              </div>
+            </div>
+          );
+
+        case 'quote':
+          return (
+            <blockquote class="rounded-r-xl border-l-4 border-[#C88E76] bg-[#E8DDCC]/35 px-5 py-4 italic text-[#30352F] dark:bg-white/5 dark:text-[#ECE8DF]">
+              <RichText segments={block.richText} />
+              {block.children.length > 0 && (
+                <Astro.self blocks={block.children} isNested={true} />
+              )}
+            </blockquote>
+          );
+
+        case 'callout':
+          return (
+            <aside class="flex items-start gap-3 rounded-xl border border-[#E8DDCC] bg-[#F8F5ED] p-4 text-sm leading-relaxed text-[#30352F] dark:border-white/10 dark:bg-white/5 dark:text-[#ECE8DF]">
+              {block.icon && (
+                <span class="mt-0.5 text-lg leading-none" aria-hidden="true">
+                  {block.icon}
+                </span>
+              )}
+              <div class="flex-1">
+                <RichText segments={block.richText} />
+                {block.children.length > 0 && (
+                  <Astro.self blocks={block.children} isNested={true} />
+                )}
+              </div>
+            </aside>
+          );
+
+        case 'code':
+          return (
+            <figure class="overflow-hidden rounded-xl border border-[#E8DDCC] bg-[#30352F] text-[#F8F5ED] dark:border-white/10">
+              <div class="flex items-center justify-between border-b border-white/10 px-4 py-2 text-xs uppercase tracking-wider text-[#E8DDCC]">
+                <span>{block.language}</span>
+              </div>
+              <pre class="overflow-x-auto p-4 font-mono text-sm leading-relaxed">
+                <code>{block.richText.map((s) => s.plainText).join('')}</code>
+              </pre>
+              {block.caption.length > 0 && (
+                <figcaption class="border-t border-white/10 px-4 py-2 text-xs text-[#E8DDCC]/90">
+                  <RichText segments={block.caption} />
+                </figcaption>
+              )}
+            </figure>
+          );
+
+        case 'image':
+          return (
+            <figure class="my-6 overflow-hidden rounded-2xl border border-[#E8DDCC] bg-white/70 dark:border-white/10 dark:bg-white/5">
+              <img
+                src={block.localPath}
+                alt={block.alt}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full object-cover"
+              />
+              {block.caption.length > 0 && (
+                <figcaption class="px-4 py-3 text-center text-sm text-[#30352F]/75 dark:text-[#ECE8DF]/75">
+                  <RichText segments={block.caption} />
+                </figcaption>
+              )}
+            </figure>
+          );
+
+        case 'divider':
+          return <hr class="my-8 border-t border-[#E8DDCC] dark:border-white/15" />;
+
+        case 'toggle':
+          return (
+            <details class="rounded-xl border border-[#E8DDCC] bg-white/60 p-4 dark:border-white/10 dark:bg-white/5">
+              <summary class="cursor-pointer font-medium text-[#30352F] dark:text-[#F8F5ED]">
+                <RichText segments={block.richText} />
+              </summary>
+              {block.children.length > 0 && (
+                <div class="mt-3 pl-2">
+                  <Astro.self blocks={block.children} isNested={true} />
+                </div>
+              )}
+            </details>
+          );
+
+        default:
+          return null;
+      }
+    })
+  }
+</div>

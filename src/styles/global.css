@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Aktifkan dark mode berbasis class .dark pada <html> untuk Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display Variable", "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-sage: #718875;
+  --color-sage-dark: #455d4a;
+  --color-sage-light: #9eb8a2;
+  --color-cream: #f8f5ed;
+  --color-beige: #e8ddcc;
+  --color-ink: #30352f;
+  --color-terracotta: #c88e76;
+  --color-terracotta-dark: #935238;
+  --color-terracotta-light: #e2ab94;
+}
+
+:root {
+  --dg-bg-page: #f8f5ed;
+  --dg-bg-surface: #ffffff;
+  --dg-bg-subtle: #efe7d8;
+  --dg-border: #e0d4c0;
+  --dg-text-primary: #30352f;
+  --dg-text-secondary: #4e554c;
+  --dg-primary: #718875;
+  --dg-primary-aa: #455d4a;
+  --dg-primary-contrast: #ffffff;
+  --dg-accent: #c88e76;
+  --dg-accent-aa: #935238;
+  --dg-radius-card: 1rem;
+  --dg-radius-pill: 9999px;
+}
+
+.dark {
+  --dg-bg-page: #171b16;
+  --dg-bg-surface: #20251e;
+  --dg-bg-subtle: #2a3127;
+  --dg-border: #363f33;
+  --dg-text-primary: #f5f1e8;
+  --dg-text-secondary: #c6c1b5;
+  --dg-primary: #718875;
+  --dg-primary-aa: #9eb8a2;
+  --dg-primary-contrast: #171b16;
+  --dg-accent: #c88e76;
+  --dg-accent-aa: #e2ab94;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--dg-bg-page);
+    color: var(--dg-text-primary);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dg-primary-aa);
+    outline-offset: 2px;
+  }
+}

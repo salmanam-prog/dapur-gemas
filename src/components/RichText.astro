@@ -1,0 +1,54 @@
+---
+import type { RichTextSegment } from '../lib/types';
+
+interface Props {
+  segments: RichTextSegment[];
+}
+
+const { segments } = Astro.props;
+
+function isExternalHref(href: string | null): boolean {
+  if (!href) return false;
+  return href.startsWith('http://') || href.startsWith('https://');
+}
+---
+
+{
+  segments.map((segment) => {
+    const { bold, italic, strikethrough, underline, code } = segment.annotations;
+    const classNames = [
+      bold ? 'font-semibold' : '',
+      italic ? 'italic' : '',
+      strikethrough ? 'line-through' : '',
+      underline ? 'underline underline-offset-4' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const content = code ? (
+      <code class="rounded bg-[#E8DDCC]/70 px-1.5 py-0.5 font-mono text-[0.9em] text-[#30352F] dark:bg-white/10 dark:text-[#F8F5ED]">
+        {segment.plainText}
+      </code>
+    ) : classNames ? (
+      <span class={classNames}>{segment.plainText}</span>
+    ) : (
+      segment.plainText
+    );
+
+    if (segment.href) {
+      const external = isExternalHref(segment.href);
+      return (
+        <a
+          href={segment.href}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
+          class="font-medium text-[#526856] underline decoration-[#718875]/60 underline-offset-4 transition-colors hover:text-[#30352F] dark:text-[#A9C2AD] dark:hover:text-[#F8F5ED]"
+        >
+          {content}
+        </a>
+      );
+    }
+
+    return content;
+  })
+}

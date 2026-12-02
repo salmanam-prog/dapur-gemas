@@ -1,0 +1,26 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getAllPublishedArticles } from '../../lib/notion';
+import { getRelatedArticles } from '../../lib/related-articles';
+import type { Article } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const allPublished = await getAllPublishedArticles();
+  return allPublished.map((article) => ({
+    params: { slug: article.slug },
+    props: {
+      article,
+      relatedArticles: getRelatedArticles(article, allPublished),
+    },
+  }));
+}
+
+interface Props {
+  article: Article;
+  relatedArticles: Article[];
+}
+
+const { article, relatedArticles } = Astro.props;
+---
+
+<ArticleLayout article={article} relatedArticles={relatedArticles} />

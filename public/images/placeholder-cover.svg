@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustrasi placeholder editorial Dapur Gemas">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8F5ED" />
+      <stop offset="100%" stop-color="#E8DDCC" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bgGrad)" />
+  <circle cx="180" cy="140" r="110" fill="#718875" opacity="0.14" />
+  <circle cx="1030" cy="540" r="150" fill="#C88E76" opacity="0.16" />
+  <rect x="420" y="215" width="360" height="245" rx="24" fill="#FFFFFF" opacity="0.72" stroke="#718875" stroke-opacity="0.25" stroke-width="2" />
+  <path d="M555 318c0-24.85 20.15-45 45-45s45 20.15 45 45c0 17.5-10 32.65-24.6 40.1L600 370l-20.4-11.9C565 350.65 555 335.5 555 318z" fill="#718875" opacity="0.25" />
+  <circle cx="600" cy="312" r="16" fill="#718875" />
+  <text x="600" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#30352F">Dapur Gemas</text>
+  <text x="600" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#5A6358">Placeholder Gambar Editorial — Ganti dengan Foto Asli</text>
+</svg>
