@@ -2,7 +2,8 @@
 
 Saat ini website menggunakan gambar placeholder vektor (SVG) bawaan yang dibuat khusus menggunakan palet warna resmi Dapur Gemas, tanpa mengambil foto dari pihak ketiga:
 
-- `public/images/hero-editorial.svg` — Placeholder visual utama di bagian Hero halaman Beranda.
+- `src/assets/hero-dapur-gemas.jpg` — Gambar visual utama Hero di halaman Beranda (milik Dapur Gemas, dioptimalkan otomatis menjadi WebP oleh Astro Image).
+- `public/images/hero-editorial.svg` — Placeholder SVG awal sebelum diganti gambar Hero resmi.
 - `public/images/placeholder-cover.svg` — Placeholder gambar untuk kartu artikel (mode dummy), fallback gambar Notion yang gagal diunduh, dan kartu produk sementara.
 
 ## Mengganti dengan Foto Asli Dapur & Produk Anda

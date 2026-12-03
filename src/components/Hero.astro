@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero-dapur-gemas.jpg';
 ---
 
 <section class="relative overflow-hidden border-b border-[var(--dg-border)] bg-[var(--dg-bg-page)]">
@@ -35,11 +37,13 @@
 
     <div class="lg:col-span-6">
       <div class="overflow-hidden rounded-3xl border border-[var(--dg-border)] bg-[var(--dg-bg-surface)] p-2 shadow-sm">
-        <img
-          src="/images/hero-editorial.svg"
-          alt="Ilustrasi editorial Dapur Gemas untuk panduan MPASI dan nutrisi bayi"
-          width="960"
-          height="720"
+        <Image
+          src={heroImage}
+          alt="Ilustrasi Dapur Gemas Media Edukasi MPASI dan Parenting dengan pilihan abon dan kremesan bayi"
+          width={1024}
+          height={764}
+          format="webp"
+          quality={85}
           loading="eager"
           decoding="async"
           fetchpriority="high"

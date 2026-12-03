@@ -1,4 +1,5 @@
 ---
+import heroImage from '../assets/hero-dapur-gemas.jpg';
 import BlogCard from '../components/BlogCard.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import Hero from '../components/Hero.astro';
@@ -41,8 +42,8 @@ const nutrisiHighlights = allPublished
   title="Dapur Gemas — Media Edukasi MPASI & Parenting"
   description="Temukan panduan MPASI, informasi nutrisi bayi, inspirasi resep, dan tips parenting untuk menemani perjalanan tumbuh kembang si kecil."
   canonical="/"
-  image="/images/hero-editorial.svg"
-  imageAlt="Ilustrasi editorial Dapur Gemas untuk panduan MPASI dan parenting"
+  image={heroImage.src}
+  imageAlt="Ilustrasi Dapur Gemas Media Edukasi MPASI dan Parenting"
   jsonLd={homepageJsonLd}
 >
   {/* B. Hero */}
