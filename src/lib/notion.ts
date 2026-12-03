@@ -28,8 +28,10 @@ import type {
 export type DataSourceMode = 'notion' | 'dummy';
 
 let cachedPublishedArticlesPromise: Promise<Article[]> | null = null;
+let cachedAtMs = 0;
 let lastResolvedMode: DataSourceMode | null = null;
 let hasLoggedFallbackNotice = false;
+const DEV_CACHE_TTL_MS = 5000;
 
 function getEnvVar(name: string): string {
   const fromProcess = typeof process !== 'undefined' ? process.env?.[name] : undefined;
@@ -580,10 +582,20 @@ async function fetchArticlesFromNotion(): Promise<Article[]> {
 }
 
 /**
- * Mengambil seluruh artikel berstatus Published (dengan cache per build).
+ * Mengambil seluruh artikel berstatus Published.
+ * Saat production build, hasil di-cache selama proses build berlangsung.
+ * Saat mode development (localhost), cache disegarkan otomatis tiap beberapa detik
+ * agar artikel baru di Notion langsung muncul saat halaman di-refresh.
  */
 export async function getAllPublishedArticles(): Promise<Article[]> {
-  if (!cachedPublishedArticlesPromise) {
+  const isDev = Boolean(
+    (import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV,
+  );
+  const now = Date.now();
+  const isDevCacheExpired = isDev && now - cachedAtMs > DEV_CACHE_TTL_MS;
+
+  if (!cachedPublishedArticlesPromise || isDevCacheExpired) {
+    cachedAtMs = now;
     cachedPublishedArticlesPromise = fetchArticlesFromNotion();
   }
   const articles = await cachedPublishedArticlesPromise;
