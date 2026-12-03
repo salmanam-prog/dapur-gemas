@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/playfair-display';
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import BackToTop from '../components/BackToTop.astro';
 import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import DummyModeBanner from '../components/DummyModeBanner.astro';
@@ -83,6 +84,8 @@ if (breadcrumbs && breadcrumbs.length > 0) {
       nextUrl={nextUrl}
       jsonLd={combinedJsonLd}
     />
+
+    <Analytics />
 
     <!-- Terapkan tema sebelum render agar tidak terjadi kilatan warna (flash) -->
     <script is:inline>
