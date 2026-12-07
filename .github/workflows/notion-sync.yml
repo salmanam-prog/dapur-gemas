@@ -1,0 +1,41 @@
+name: Sinkronisasi Otomatis Notion ke Vercel
+
+on:
+  schedule:
+    # Berjalan otomatis setiap 30 menit
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: 'Paksa deploy ulang Vercel sekarang meskipun tidak ada editan terbaru'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+jobs:
+  check-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode repository
+        uses: actions/checkout@v4
+
+      - name: Pasang Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instal dependensi
+        run: npm ci
+
+      - name: Cek pembaruan Notion & picu Vercel Deploy Hook
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+          LOOKBACK_MINUTES: '35'
+          FORCE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && inputs.force_deploy || 'false' }}
+        run: npx tsx scripts/check-notion-and-deploy.ts
