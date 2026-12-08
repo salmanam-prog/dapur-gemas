@@ -1,6 +1,5 @@
-import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import { SITE_CONFIG } from './site-config';
-import type { Article } from './types';
+import type { Article, BreadcrumbItem } from './types';
 
 export type JsonLdObject = Record<string, unknown>;
 
@@ -30,8 +29,8 @@ export function buildOrganizationJsonLd(
   siteUrl: string = SITE_CONFIG.siteUrl,
 ): JsonLdObject {
   const sameAs: string[] = [];
-  if (SITE_CONFIG.contact.instagramUrl.trim()) {
-    sameAs.push(SITE_CONFIG.contact.instagramUrl.trim());
+  if (SITE_CONFIG.contact.tiktokUrl.trim()) {
+    sameAs.push(SITE_CONFIG.contact.tiktokUrl.trim());
   }
 
   const org: JsonLdObject = {

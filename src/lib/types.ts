@@ -1,3 +1,8 @@
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 export type CategorySlug =
   | 'panduan-mpasi'
   | 'nutrisi-bayi'

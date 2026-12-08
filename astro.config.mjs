@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://dapurgemas.vercel.app',
+  site: 'https://dapur-gemas-nine.vercel.app',
   output: 'static',
   integrations: [
     sitemap({

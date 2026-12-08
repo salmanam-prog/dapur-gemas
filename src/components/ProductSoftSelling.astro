@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import produkKremesan from '../assets/produk-kremesan.jpeg';
+
 interface Props {
   variant?: 'article' | 'homepage';
 }
@@ -32,14 +35,14 @@ const { variant = 'article' } = Astro.props;
 
         <div class="lg:col-span-5">
           <div class="overflow-hidden rounded-2xl border border-[var(--dg-border)] bg-[var(--dg-bg-subtle)] p-2">
-            <img
-              src="/images/placeholder-cover.svg"
-              alt="Placeholder ilustrasi produk abon bayi dan kremesan bayi Dapur Gemas"
-              width="1200"
-              height="675"
+            <Image
+              src={produkKremesan}
+              alt="Empat toples kremesan bayi dengan varian berbeda di atas latar krem"
+              width={1200}
+              height={750}
               loading="lazy"
               decoding="async"
-              class="h-auto w-full rounded-xl object-cover"
+              class="aspect-[16/10] w-full rounded-xl object-cover object-center"
             />
           </div>
         </div>

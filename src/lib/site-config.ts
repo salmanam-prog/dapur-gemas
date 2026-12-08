@@ -17,10 +17,11 @@ export const SITE_CONFIG = {
    * Kosongkan string ('') jika belum tersedia agar tombol tidak ditampilkan.
    */
   contact: {
-    email: '', // Contoh: 'halo@dapurgemas.id'
-    whatsappNumber: '', // Contoh: '6281234567890' (format internasional tanpa +)
-    instagramUrl: '', // Contoh: 'https://instagram.com/dapurgemas'
-    instagramHandle: '', // Contoh: '@dapurgemas'
+    email: 'dapurgemasgemas@gmail.com', // Contoh: 'halo@dapurgemas.id'
+    whatsappNumber: '62895422618744', // Contoh: '6281234567890' (format internasional tanpa +)
+    tiktokUrl: 'https://www.tiktok.com/@dapurgemas',
+    tiktokHandle: '@dapurgemas',
+    tiktokShopUrl: 'https://vt.tokopedia.com/t/ZSssToGs4',
   },
   blog: {
     pageSize: 6,

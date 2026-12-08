@@ -1,8 +1,7 @@
 ---
-export interface BreadcrumbItem {
-  label: string;
-  href?: string;
-}
+import type { BreadcrumbItem } from '../lib/types';
+
+export type { BreadcrumbItem };
 
 interface Props {
   items: BreadcrumbItem[];

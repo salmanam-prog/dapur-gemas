@@ -6,9 +6,10 @@ const currentYear = new Date().getFullYear();
 
 const email = SITE_CONFIG.contact.email.trim();
 const whatsapp = SITE_CONFIG.contact.whatsappNumber.trim();
-const instagramUrl = SITE_CONFIG.contact.instagramUrl.trim();
-const instagramHandle = SITE_CONFIG.contact.instagramHandle.trim();
-const hasAnyContact = Boolean(email || whatsapp || instagramUrl);
+const tiktokUrl = SITE_CONFIG.contact.tiktokUrl.trim();
+const tiktokHandle = SITE_CONFIG.contact.tiktokHandle.trim();
+const tiktokShopUrl = SITE_CONFIG.contact.tiktokShopUrl.trim();
+const hasAnyContact = Boolean(email || whatsapp || tiktokUrl || tiktokShopUrl);
 ---
 
 <footer class="mt-20 border-t border-[var(--dg-border)] bg-[var(--dg-bg-surface)]">
@@ -131,15 +132,27 @@ const hasAnyContact = Boolean(email || whatsapp || instagramUrl);
                     </a>
                   </li>
                 )}
-                {instagramUrl && (
+                {tiktokUrl && (
                   <li>
                     <a
-                      href={instagramUrl}
+                      href={tiktokUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]"
                     >
-                      Instagram {instagramHandle || 'Dapur Gemas'}
+                      TikTok {tiktokHandle || 'Dapur Gemas'}
+                    </a>
+                  </li>
+                )}
+                {tiktokShopUrl && (
+                  <li>
+                    <a
+                      href={tiktokShopUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[var(--dg-text-secondary)] hover:text-[var(--dg-primary-aa)]"
+                    >
+                      TikTok Shop Dapur Gemas
                     </a>
                   </li>
                 )}
