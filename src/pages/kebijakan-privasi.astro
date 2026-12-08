@@ -1,6 +1,12 @@
 ---
 import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../lib/site-config';
+
+const email = SITE_CONFIG.contact.email.trim();
+const whatsapp = SITE_CONFIG.contact.whatsappNumber.trim();
+const tiktokUrl = SITE_CONFIG.contact.tiktokUrl.trim();
+const tiktokHandle = SITE_CONFIG.contact.tiktokHandle.trim();
 
 const breadcrumbs: BreadcrumbItem[] = [
   { label: 'Beranda', href: '/' },
@@ -21,15 +27,8 @@ const breadcrumbs: BreadcrumbItem[] = [
       Kebijakan Privasi
     </h1>
     <p class="mt-3 text-sm text-[var(--dg-text-secondary)]">
-      Terakhir diperbarui: [ISI: tanggal berlaku resmi]
+      Terakhir diperbarui: 9 Desember 2026
     </p>
-
-    <aside
-      role="note"
-      class="mt-6 rounded-2xl border border-[#C88E76]/45 bg-[#E8DDCC]/40 p-4 text-sm text-[var(--dg-text-secondary)] dark:bg-[#2A3127]"
-    >
-      <strong class="text-[var(--dg-accent-aa)]">Catatan Placeholder:</strong> Dokumen ini adalah kerangka awal kebijakan privasi. Silakan lengkapi bagian bertanda <code class="rounded bg-black/5 px-1 dark:bg-white/10">[ISI: ...]</code> sesuai identitas pengelola resmi.
-    </aside>
 
     <div class="mt-8 space-y-6 text-base leading-relaxed text-[var(--dg-text-secondary)]">
       <section>
@@ -37,7 +36,7 @@ const breadcrumbs: BreadcrumbItem[] = [
           1. Informasi Umum
         </h2>
         <p class="mt-2">
-          Website Dapur Gemas dikelola oleh <strong>[ISI: nama pemilik / badan usaha resmi]</strong> sebagai media edukasi MPASI dan parenting.
+          Website Dapur Gemas dikelola oleh <strong>Tim Dapur Gemas (Salman Al Muntaqo)</strong> sebagai media edukasi MPASI dan parenting.
         </p>
       </section>
 
@@ -64,7 +63,37 @@ const breadcrumbs: BreadcrumbItem[] = [
           4. Kontak Terkait Privasi
         </h2>
         <p class="mt-2">
-          Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui: <strong>[ISI: alamat email resmi pengelola]</strong>.
+          Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui:{' '}
+          {
+            email ? (
+              <a
+                href={`mailto:${email}`}
+                class="font-semibold text-[var(--dg-primary-aa)] underline underline-offset-2"
+              >
+                {email}
+              </a>
+            ) : whatsapp ? (
+              <a
+                href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-[var(--dg-primary-aa)] underline underline-offset-2"
+              >
+                WhatsApp Resmi (+{whatsapp.replace(/[^0-9]/g, '')})
+              </a>
+            ) : tiktokUrl ? (
+              <a
+                href={tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-[var(--dg-primary-aa)] underline underline-offset-2"
+              >
+                TikTok {tiktokHandle || 'Dapur Gemas'}
+              </a>
+            ) : (
+              <strong>Tim Dapur Gemas</strong>
+            )
+          }.
         </p>
       </section>
     </div>

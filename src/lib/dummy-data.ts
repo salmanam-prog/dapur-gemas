@@ -167,7 +167,7 @@ export const DUMMY_ARTICLES: Article[] = [
     author: SITE_CONFIG.defaultAuthor,
     references: [
       {
-        title: '[ISI: referensi resmi panduan MPASI dari IDAI / Kemenkes RI / WHO]',
+        title: 'Ikatan Dokter Anak Indonesia (IDAI), Kemenkes RI, dan WHO — Panduan Praktik Pemberian Makan Bayi dan Anak (MPASI)',
         url: null,
       },
     ],
@@ -251,7 +251,7 @@ export const DUMMY_ARTICLES: Article[] = [
     author: SITE_CONFIG.defaultAuthor,
     references: [
       {
-        title: '[ISI: referensi resmi kebutuhan protein hewani dan zat besi bayi dari IDAI / WHO]',
+        title: 'Ikatan Dokter Anak Indonesia (IDAI) dan WHO — Panduan Kebutuhan Protein Hewani dan Zat Besi pada MPASI',
         url: null,
       },
     ],
@@ -348,7 +348,7 @@ export const DUMMY_ARTICLES: Article[] = [
     author: SITE_CONFIG.defaultAuthor,
     references: [
       {
-        title: '[ISI: referensi resmi feeding rules dari IDAI]',
+        title: 'Ikatan Dokter Anak Indonesia (IDAI) — Panduan Aturan Makan (Feeding Rules) untuk Anak',
         url: null,
       },
     ],

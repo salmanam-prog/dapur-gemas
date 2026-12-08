@@ -7,13 +7,13 @@
 export const SITE_CONFIG = {
   brandName: 'Dapur Gemas',
   tagline: 'Media Edukasi MPASI & Parenting',
-  siteUrl: 'https://dapurgemas.vercel.app',
+  siteUrl: 'https://dapur-gemas-nine.vercel.app',
   defaultLocale: 'id-ID',
   defaultAuthor: 'Tim Editorial Dapur Gemas',
   defaultDescription:
     'Temukan panduan MPASI, informasi nutrisi bayi, inspirasi resep, dan tips parenting untuk menemani perjalanan tumbuh kembang si kecil.',
   /**
-   * [ISI: Kontak & Media Sosial Resmi Dapur Gemas]
+   * Kontak & Media Sosial Resmi Dapur Gemas
    * Kosongkan string ('') jika belum tersedia agar tombol tidak ditampilkan.
    */
   contact: {
