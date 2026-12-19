@@ -73,6 +73,14 @@ const gaMeasurementId = (
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="a6K1lY6qMEajHCGGoSGTG1zOPEwxQdRpsTWuaRIUy0Y" />
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNSXKCWM"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
     <GoogleAnalytics measurementId={gaMeasurementId} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
