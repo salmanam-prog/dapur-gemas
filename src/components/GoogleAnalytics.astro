@@ -1,0 +1,24 @@
+---
+interface Props {
+  measurementId: string;
+}
+
+const { measurementId } = Astro.props;
+const cleanId = measurementId.trim();
+---
+
+{
+  cleanId && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${cleanId}`}></script>
+      <script is:inline define:vars={{ cleanId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', cleanId);
+      </script>
+    </>
+  )
+}

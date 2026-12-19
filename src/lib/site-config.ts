@@ -28,5 +28,8 @@ export const SITE_CONFIG = {
     wordsPerMinute: 200,
     maxRelatedArticles: 3,
   },
+  analytics: {
+    gaMeasurementId: '', // 'G-PH9EB2P3LE`'
+  },
   fallbackCoverPath: '/images/placeholder-cover.svg',
 } as const;

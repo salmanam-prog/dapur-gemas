@@ -6,6 +6,7 @@ import BackToTop from '../components/BackToTop.astro';
 import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import DummyModeBanner from '../components/DummyModeBanner.astro';
 import Footer from '../components/Footer.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import Navbar from '../components/Navbar.astro';
 import SEO from '../components/SEO.astro';
 import {
@@ -58,6 +59,12 @@ const combinedJsonLd: JsonLdObject[] = [...jsonLd];
 if (breadcrumbs && breadcrumbs.length > 0) {
   combinedJsonLd.push(buildBreadcrumbJsonLd(breadcrumbs, resolvedCanonical, siteBase));
 }
+
+const gaMeasurementId = (
+  import.meta.env.PUBLIC_GA_MEASUREMENT_ID ||
+  SITE_CONFIG.analytics.gaMeasurementId ||
+  ''
+).trim();
 ---
 
 <!doctype html>
@@ -66,6 +73,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="a6K1lY6qMEajHCGGoSGTG1zOPEwxQdRpsTWuaRIUy0Y" />
+    <GoogleAnalytics measurementId={gaMeasurementId} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
